@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Secure Login</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#0f172a,#1e293b,#312e81);
+      font-family:Segoe UI, sans-serif;
+      overflow:hidden;
+    }
+
+    .login-box{
+      width:380px;
+      padding:40px;
+      border-radius:24px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.12);
+      backdrop-filter:blur(16px);
+      box-shadow:0 15px 40px rgba(0,0,0,0.45);
+      color:white;
+      animation:fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .login-box h1{
+      text-align:center;
+      margin-bottom:10px;
+      font-size:34px;
+    }
+
+    .subtitle{
+      text-align:center;
+      color:#cbd5e1;
+      margin-bottom:30px;
+      font-size:14px;
+    }
+
+    .input-group{
+      margin-bottom:20px;
+    }
+
+    .input-group label{
+      display:block;
+      margin-bottom:8px;
+      color:#cbd5e1;
+      font-size:14px;
+    }
+
+    .input-group input{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:14px;
+      background:rgba(255,255,255,0.12);
+      color:white;
+      outline:none;
+      font-size:15px;
+    }
+
+    .input-group input::placeholder{
+      color:#94a3b8;
+    }
+
+    button{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:14px;
+      background:linear-gradient(90deg,#2563eb,#7c3aed);
+      color:white;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s ease;
+    }
+
+    button:hover{
+      transform:scale(1.02);
+      opacity:0.95;
+    }
+
+    .message{
+      text-align:center;
+      margin-top:20px;
+      font-weight:600;
+    }
+
+    .hint{
+      margin-top:20px;
+      text-align:center;
+      color:#94a3b8;
+      font-size:13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-box">
+
+    <h1>Welcome</h1>
+    <p class="subtitle">Login to continue</p>
+
+    <div class="input-group">
+      <label>Username</label>
+      <input type="text" id="username" placeholder="Enter username">
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Enter password">
+    </div>
+
+    <button onclick="login()">Login</button>
+
+    <div class="message" id="message"></div>
+
+    <div class="hint">
+      Demo Login → <strong>123 : 123</strong>
+    </div>
+
+  </div>
+
+  <script>
+    function login() {
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+      const message = document.getElementById("message");
+
+      if(username === "123" && password === "123"){
+        message.style.color = "#4ade80";
+        message.innerHTML = "✔ Login Successful";
+      } else {
+        message.style.color = "#f87171";
+        message.innerHTML = "✖ Invalid Username or Password";
+      }
+    }
+  </script>
+
+</body>
+</html>
